@@ -69,10 +69,10 @@ npm run dev
 ---
 
 ## 部署至 GitHub Pages
-本專案已配置 GitHub Actions 自動化部署：
-1. 將專案推送到 GitHub 的 `master` 分支。
-2. Actions 會自動執行編譯並部署至 `gh-pages` 分支。
-3. 在 GitHub 儲存庫設定中開啟 Pages 功能，並將來源指向 `gh-pages` 分支的 `/root`。
+本專案使用 GitHub Actions 自動化部署至 GitHub Pages：
+1. 將專案推送到 GitHub 的 `master` 分支（workflow 只監聽 `master`）。
+2. Actions 會自動執行 `npm ci` / `npm run build`，並把 `dist/` 部署到 GitHub Pages（不需要 `gh-pages` 分支）。
+3. 在 GitHub 儲存庫設定中開啟 Pages 功能，並將 **Build and deployment** 設為 **GitHub Actions**。
 
 ## 授權資訊 (License)
 EVA Air Internal Use Only.
